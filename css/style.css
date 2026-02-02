@@ -1,0 +1,283 @@
+body {
+	font-family: "Roboto", sans-serif;
+	font-size: 16px;
+	font-weight: 400;
+}
+
+.container {
+	max-width: 1280px;
+	margin: 0 auto;
+}
+.filtr_container {
+    display: flex;
+    gap: 15px;
+		row-gap: 10px;
+    flex-wrap: wrap;
+   	margin: 20px 0;
+}
+
+.filtr_cont-icon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.filtr_cont-icon img {
+    width: 16px;
+}
+.filtr_cont-item_btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: fit-content;
+    gap: 10px;
+    padding: 5px 10px;
+    border: 1px solid #D9D9D9;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+.filtr_btn-arrow {
+    margin-top: 2px;
+}
+.filtr_cont-item_btn:hover {
+   box-shadow: 0 4px 10px 0 rgba(0, 0, 0, .15); 
+}
+.filtr_cont-item {
+    display: none;
+}
+.filtr_cont-items {
+    position: relative;
+}
+
+.filtr_cont-items:has(.filtr_cont-item_btn.active_fltr) > .filtr_cont-item {
+    display: block;
+    z-index: 2;
+    border-radius: 5px;
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, .15);
+    position: absolute;
+    background-color: #fff;
+    width: 258px;
+}
+.filtr_cont-item_contant {
+    padding: 19px 19px 15px;
+}
+.filtr_cont-item_btn.active_fltr .filtr_btn-arrow {
+    transform: rotate(180deg);
+}
+.filtr_cont-item_contant p {
+    margin-bottom: 20px;
+}
+.filtr_btn-close {
+    display: none;
+}
+.filtr_cont-item_btn.filtr_focus .filtr_btn-arrow {
+    display: none;
+}
+.filtr_cont-item_btn.filtr_focus {
+    background: #c02f2e;
+    border: 1px solid #d9d9d959;
+    color: #fff;
+    padding: 0;
+    gap: 0;
+}
+.filtr_cont-item_btn.filtr_focus .filtr_btn-close {
+    display: block;
+    border-left: 1px solid #d9d9d959;
+    height: 100%;
+}
+.filtr_btn-close svg {
+    margin-bottom: 1px;
+}
+.filtr_cont-item_btn.filtr_focus .filtr_btn-close:hover {
+    background: #D43C3B;
+}
+.filtr_cont-item_btn.filtr_focus > span, .filtr_cont-item_btn.filtr_focus .filtr_btn-close {
+    padding: 5px 12px;
+}
+.count_selected {
+    display: none;
+}
+.filtr_cont-item_btn.filtr_focus span.count_selected {
+    display: block;
+    padding: 0 10px 0 0;
+}
+
+/*ползунок*/
+.polzunok-container * {
+    box-sizing: border-box;
+    outline: none;
+}
+.polzunok-container {
+    display: flex;
+    flex-direction: column;
+}
+.polzunok {
+    margin: 0 6px 0 18px;
+}
+.polzunok-container.action.is-dark {
+    content: "";
+    clear: both;
+    display: table;
+}
+.polzunok-container .ui-slider {
+    position: relative;
+    background: #c02f2e33;
+    height: 2px;
+    border-radius:10px;
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2), 1px 1px 5px rgba(255, 255, 255, 1);
+}
+.polzunok-container .ui-slider .ui-slider-handle {
+    position: absolute;
+    margin-left: -16px;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    border-radius: 50%;
+    top: -11px;
+    background: #FFF;
+    z-index: 2;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2), 0 4px 6px rgba(0,0,0,0.2);
+    transition: transform 0.2s, border 0.4s;
+}
+.polzunok-container .ui-slider .ui-slider-handle::after {
+    font-size: 0;
+    content: ".";
+    display: inline-block;
+    background: #c02f2e;
+    width: 6px;
+    height: 6px;
+    left: 50%;
+    top: 50%;
+    margin: -3px 0 0 -3px;
+    position: absolute;
+    border-radius: 100%;
+}
+
+.polzunok-input-left,
+.polzunok-input-right {
+    padding: 9px 8px 9px 15px;
+    background: #f8f8f8;
+    border: none;
+    border-radius: 0;
+    height: 48px;
+    /* color: #b5b5b5; */
+    color: #4a4a4a;
+    font-size: 16px;
+    width: 109px;
+     
+}
+.polzunok-input-left::placeholder,
+.polzunok-input-right::placeholder {
+    color: #b5b5b5;
+}
+
+.polzunok-input-left {
+   border-right: 1px solid #ececec;  
+}
+.polzunok-container_input {
+    border: 1px solid #ececec; 
+    display: flex;
+    margin-bottom: 30px;
+}
+.polzunok-container .ui-slider .ui-slider-range {
+    position: absolute;
+    z-index: 1;
+    height: 2px;
+    border: 0;
+    background: #c02f2e;
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.3), 1px 1px 5px rgba(255, 255, 255, 1);
+}
+.polzunok-container_info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #999;
+    padding: 0 15px;
+    margin-top: 15px;
+}
+/*ползунок*/
+.filtr-item_contant-box {
+    display: none;
+    padding: 15px 19px;
+    background: #f8f8f8;
+    border-radius: 0 0 5px 5px;
+}
+.filtr-item_contant-box.active_fltr {
+    display: block;
+}
+.filtr-item_contant-box span {
+    color: #666;
+    font-size: 13px;
+}
+.filtr-item_contant-btn_box {
+    display: none;
+    text-align: center;
+}
+.filtr-item_contant-btn_box.active_fltr {
+    display: block;
+}
+.filtr-item_contant-btn_box .btn {
+	padding: 10px 12px;
+	background: #c02f2e;
+	border-radius: 0 0 5px 5px;
+	text-align: center;
+	color: #fff;
+	display: block;
+	cursor: pointer;
+}
+/*checkbox*/
+ .form_input_check {
+	font-size: 14px;
+	display: flex;
+	align-items: center;
+    
+    }
+    .form_input_check label {
+        margin-left: 16px;
+    }
+    .form_input_check input[type="checkbox"] {
+        width: 24px;
+        height: 24px;
+        appearance: none;
+        margin-top: 0;
+        cursor: pointer;
+    }
+    .form_input_check input[type="checkbox"]:focus {
+        outline: none;
+    }
+    .form_input_check input[type="checkbox"]:before {
+        content: "";
+        display: inline-block;
+        width: 24px;
+        height: 24px; 
+        background-color: #f8f8f8; 
+        border: 1px solid #ececec;
+        border-radius: 3px;
+    }
+    .form_input_check input[type="checkbox"]:checked:before {
+        background-color: #c02f2e;
+        background-image: url("../check2.svg");
+        background-size: 65%;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+    .form_input_check input[type="checkbox"].disabled, .form_input_check label.disabled {
+        opacity: 0.3;
+    }
+/*checkbox end*/
+
+.form_input_check-box {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+    max-height: 270px;
+    min-height: 75px;
+    overflow-x: auto;
+}
+
+@media screen and (max-width:400px) {
+   .filtr_container {
+    flex-direction: column;
+   } 
+}
